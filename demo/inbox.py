@@ -41,7 +41,7 @@ class CommentsAggregator(AggregatorInterface[CommentedEvent]):
         return [
             AggregatedItem(
                 type=self.type,
-                text=f"{users_by_id[e.commenter_id].name} commented on your post.",
+                text=f"{users_by_id.get(e.commenter_id, {}).get('name', 'Unknown user')} commented on your post.",
                 published=e.published,
             )
             for e in self.events
