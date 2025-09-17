@@ -141,20 +141,20 @@ class Inbox:
             agg.aggregate() for agg in chain.from_iterable(aggregators_by_type.values())
         )
 
-        return sorted(items, key=attrgetter("published"), reverse=True)
+        return sorted(items, key=attrgetter("published"))
 
     def summarize(self):
         counter = Counter(e.type for e in self.events)
         clauses: List[str] = []
         likes = counter[EventType.LIKED]
         if likes:
-            clauses.append(f"{likes} new like{self._pluralize(likes)}")
+            clauses.append(f"{likes} new like{self._pluralize(likes - 1)}")
         follows = counter[EventType.FOLLOWED]
         if follows:
-            clauses.append(f"{follows} new follower{self._pluralize(follows)}")
+            clauses.append(f"{follows} new follower{self._pluralize(follows - 1)}")
         comments = counter[EventType.COMMENTED]
         if comments:
-            clauses.append(f"{comments} new comment{self._pluralize(comments)}")
+            clauses.append(f"{comments} new comment{self._pluralize(comments - 1)}")
         if not clauses:
             combined = "no new activity"
         elif len(clauses) == 1:
@@ -165,4 +165,4 @@ class Inbox:
         return f"You have {combined}."
 
     def _pluralize(self, count):
-        return "" if count == 1 else "s"
+        return "" if count == 0 else "s"
