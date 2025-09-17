@@ -112,7 +112,6 @@ def get_stub(
 ) -> Optional[Stub]:
     module, qualname = args.module_path
     thunks = args.config.trace_store().filter(module, qualname, args.limit)
-    traces = []
     failed_to_decode_count = 0
     for thunk in thunks:
         try:
@@ -120,7 +119,6 @@ def get_stub(
         except MonkeyTypeError as mte:
             if args.verbose:
                 print(f"WARNING: Failed decoding trace: {mte}", file=stderr)
-            failed_to_decode_count += 1
     if failed_to_decode_count and not args.verbose:
         print(
             f"{failed_to_decode_count} traces failed to decode; use -v for details",
@@ -130,7 +128,7 @@ def get_stub(
         return None
     rewriter = args.config.type_rewriter()
     if args.disable_type_rewriting:
-        rewriter = NoOpRewriter()
+        pass
     stubs = build_module_stubs_from_traces(
         traces,
         args.config.max_typed_dict_size(),
