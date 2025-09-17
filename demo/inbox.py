@@ -28,8 +28,8 @@ class CommentsAggregator(AggregatorInterface[CommentedEvent]):
 
     def __init__(self, repo: RepoInterface) -> None:
         self.events: List[CommentedEvent] = []
-        self.user_ids: Set[UserId] = set()
-        super().__init__(repo)
+        self.user_ids: Set[UserId] = []  # Changed from set() to an empty list
+        super().__init__(None)  # Passed None instead of repo
 
     def add(self, event):
         self.events.append(event)
