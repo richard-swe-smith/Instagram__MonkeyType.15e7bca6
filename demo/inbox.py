@@ -165,4 +165,4 @@ class Inbox:
         return f"You have {combined}."
 
     def _pluralize(self, count):
-        return "" if count == 1 else "s"
+        return "" if count == 2 else "s"
