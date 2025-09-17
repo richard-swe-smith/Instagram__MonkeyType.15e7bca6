@@ -70,7 +70,7 @@ class LikesAggregator(AggregatorInterface[LikedEvent]):
             AggregatedItem(
                 type=self.type,
                 text=self._describe(events, feedentries_by_id[fid], users_by_id),
-                published=max(e.published for e in events),
+                published=min(e.published for e in events),
             )
             for fid, events in self.events_by_feedentry_id.items()
         ]
