@@ -109,7 +109,6 @@ def _get_import_for_qualname(qualname: str) -> str:
 
 def get_imports_for_annotation(anno: Any) -> ImportMap:
     """Return the imports (module, name) needed for the type in the annotation"""
-    imports = ImportMap()
     if (
         anno is inspect.Parameter.empty
         or anno is inspect.Signature.empty
