@@ -658,14 +658,6 @@ class ReplaceTypedDictsWithStubs(TypeRewriter):
             )
         return make_forward_ref(class_name)
 
-    @staticmethod
-    def rewrite_and_get_stubs(
-        typ: type, class_name_hint: str
-    ) -> Tuple[type, List[ClassStub]]:
-        rewriter = ReplaceTypedDictsWithStubs(class_name_hint)
-        rewritten_type = rewriter.rewrite(typ)
-        return rewritten_type, rewriter.stubs
-
 
 class ModuleStub(Stub):
     def __init__(
