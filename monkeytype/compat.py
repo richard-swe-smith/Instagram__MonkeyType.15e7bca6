@@ -96,7 +96,18 @@ def __are_typed_dict_types_equal(type1: type, type2: type) -> bool:
 
 
 def types_equal(typ: type, other_type: type) -> bool:
-    return typ == other_type
+    """TODO: Implement this function"""
+    if typ is other_type:
+        return True
+    if is_typed_dict(typ) or is_typed_dict(other_type):
+        return __are_typed_dict_types_equal(typ, other_type)
+    if is_union(typ) and is_union(other_type):
+        return all(any(types_equal(t, o) for o in other_type.__args__) for t in typ.__args__)
+    if is_forward_ref(typ) and is_forward_ref(other_type):
+        return str(typ) == str(other_type)
+    if is_generic(typ) and is_generic(other_type):
+        return typ.__origin__ is other_type.__origin__ and all(types_equal(t, o) for t, o in zip(typ.__args__, other_type.__args__))
+    return False
 
 
 # HACK: MonkeyType monkey-patches _TypedDictMeta!
