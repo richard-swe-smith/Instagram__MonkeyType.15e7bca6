@@ -60,10 +60,6 @@ def get_name_in_module(
     """
     if attr_getter is None:
         attr_getter = getattr
-    try:
-        obj = importlib.import_module(module)
-    except ModuleNotFoundError:
-        raise NameLookupError("No module named '%s'" % (module,))
     walked = []
     for part in qualname.split("."):
         walked.append(part)
