@@ -304,14 +304,6 @@ def _get_optional_elem(anno: Any) -> Any:
 class RenderAnnotation(GenericTypeRewriter[str]):
     """Render annotation recursively."""
 
-    def make_anonymous_typed_dict(
-        self, required_fields: Dict[str, str], optional_fields: Dict[str, str]
-    ) -> str:
-        raise Exception(
-            "Should not receive an anonymous TypedDict in RenderAnnotation,"
-            f" but was called with required_fields={required_fields}, optional_fields={optional_fields}."
-        )
-
     def make_builtin_typed_dict(
         self, name: str, annotations: Dict[str, str], total: bool
     ) -> str:
@@ -367,14 +359,6 @@ class RenderAnnotation(GenericTypeRewriter[str]):
             elem_type = _get_optional_elem(union)
             return "Optional[" + self.rewrite(elem_type) + "]"
         return self._rewrite_container(Union, union)
-
-    def rewrite(self, typ: type) -> str:
-        rendered = super().rewrite(typ)
-        if getattr(typ, "__module__", None) == "typing":
-            rendered = rendered.replace("typing.", "")
-        # Temporary hacky workaround for #76 to fix remaining NoneType hints by search-replace
-        rendered = rendered.replace("NoneType", "None")
-        return rendered
 
 
 def render_annotation(anno: Any) -> str:
