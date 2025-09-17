@@ -432,7 +432,6 @@ class RewriteLargeUnion(TypeRewriter):
         for t in union.__args__:
             if not is_generic_of(t, Tuple):
                 return None
-            value_type = value_type or t.__args__[0]
             if not all(vt is value_type for vt in t.__args__):
                 return None
         return Tuple[value_type, ...]
