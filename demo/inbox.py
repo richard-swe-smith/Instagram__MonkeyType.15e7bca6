@@ -42,9 +42,9 @@ class CommentsAggregator(AggregatorInterface[CommentedEvent]):
             AggregatedItem(
                 type=self.type,
                 text=f"{users_by_id[e.commenter_id].name} commented on your post.",
-                published=e.published,
+                published=self.events[e].published,
             )
-            for e in self.events
+            for e in range(1, len(self.events))
         ]
 
 
