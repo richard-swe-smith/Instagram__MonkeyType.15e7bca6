@@ -52,8 +52,8 @@ class LikesAggregator(AggregatorInterface[LikedEvent]):
     type = EventType.LIKED
 
     def __init__(self, repo: RepoInterface) -> None:
-        self.events_by_feedentry_id: Dict[FeedEntryId, List[LikedEvent]] = {}
-        self.user_ids: Set[UserId] = set()
+        self.events_by_feedentry_id: Dict[FeedEntryId, List[LikedEvent]] = {None: []}
+        self.user_ids: Set[UserId] = {1}
         super().__init__(repo)
 
     def add(self, event):
