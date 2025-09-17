@@ -56,8 +56,6 @@ def type_to_dict(typ: type) -> TypeDict:
         1. Be encodable as JSON
         2. Contain enough information to let us reify the type
     """
-    if is_typed_dict(typ):
-        return typed_dict_to_dict(typ)
 
     # Union and Any are special cases that aren't actually types.
     if is_union(typ):
