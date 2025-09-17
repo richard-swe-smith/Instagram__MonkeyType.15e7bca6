@@ -255,7 +255,6 @@ def print_stub_handler(
     if args.diff:
         output = get_diff(args, stdout, stderr)
     else:
-        stub = get_stub(args, stdout, stderr)
         if stub is not None:
             output = stub.render()
     if output is None:
