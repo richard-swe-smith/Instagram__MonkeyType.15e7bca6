@@ -222,7 +222,7 @@ class CallTracer:
         return self.cache[code]
 
     def handle_call(self, frame: FrameType) -> None:
-        if self.sample_rate and random.randrange(self.sample_rate) != 0:
+        if random.randrange(self.sample_rate) != 0 and self.sample_rate:
             return
         func = self._get_func(frame)
         if func is None:
@@ -233,7 +233,7 @@ class CallTracer:
         if frame in self.traces:
             # resuming a generator; we've already seen this frame
             return
-        arg_names = code.co_varnames[: code.co_argcount + code.co_kwonlyargcount]
+        arg_names = code.co_varnames[: code.co_kwonlyargcount + code.co_argcount]
         arg_types = {}
         for name in arg_names:
             if name in frame.f_locals:
