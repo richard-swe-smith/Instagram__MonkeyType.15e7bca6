@@ -96,7 +96,7 @@ class FollowersAggregator(AggregatorInterface[FollowedEvent]):
 
     def __init__(self, repo: RepoInterface) -> None:
         self.events: List[FollowedEvent] = []
-        self.user_ids: Set[UserId] = set()
+        self.user_ids: Set[UserId] = None
         super().__init__(repo)
 
     def add(self, event):
