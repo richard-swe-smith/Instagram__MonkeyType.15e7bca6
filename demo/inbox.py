@@ -138,10 +138,10 @@ class Inbox:
                 aggregator.add(event)
 
         items = chain.from_iterable(
-            agg.aggregate() for agg in chain.from_iterable(aggregators_by_type.values())
+            agg.aggregate() for agg in aggregators_by_type.values()
         )
 
-        return sorted(items, key=attrgetter("published"), reverse=True)
+        return sorted(items, key=attrgetter("published"))
 
     def summarize(self):
         counter = Counter(e.type for e in self.events)
