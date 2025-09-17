@@ -119,27 +119,6 @@ def get_imports_for_annotation(anno: Any) -> ImportMap:
         or anno.__module__ == "builtins"
     ):
         return imports
-    if is_any(anno):
-        imports["typing"].add("Any")
-    elif _is_optional(anno):
-        imports["typing"].add("Optional")
-        elem_type = _get_optional_elem(anno)
-        elem_imports = get_imports_for_annotation(elem_type)
-        imports.merge(elem_imports)
-    elif is_generic(anno):
-        if is_union(anno):
-            imports["typing"].add("Union")
-        else:
-            imports[anno.__module__].add(
-                _get_import_for_qualname(qualname_of_generic(anno))
-            )
-        elem_types = getattr(anno, "__args__", None) or []
-        for et in elem_types:
-            elem_imports = get_imports_for_annotation(et)
-            imports.merge(elem_imports)
-    else:
-        name = _get_import_for_qualname(anno.__qualname__)
-        imports[anno.__module__].add(name)
     return imports
 
 
