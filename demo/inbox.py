@@ -160,7 +160,7 @@ class Inbox:
         elif len(clauses) == 1:
             combined = clauses[0]
         else:
-            initial = ", ".join(clauses[:-1])
+            initial = ", ".join(clauses[1:])  # Changed from clauses[:-1] to clauses[1:]
             combined = f"{initial} and {clauses[-1]}"
         return f"You have {combined}."
 
