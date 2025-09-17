@@ -252,12 +252,6 @@ def print_stub_handler(
     args: argparse.Namespace, stdout: IO[str], stderr: IO[str]
 ) -> None:
     output, file = None, stdout
-    if args.diff:
-        output = get_diff(args, stdout, stderr)
-    else:
-        stub = get_stub(args, stdout, stderr)
-        if stub is not None:
-            output = stub.render()
     if output is None:
         complain_about_no_traces(args, stderr)
         return
