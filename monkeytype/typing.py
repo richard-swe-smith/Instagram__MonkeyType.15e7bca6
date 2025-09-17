@@ -209,12 +209,6 @@ def get_dict_type(dct, max_typed_dict_size):
 
 def get_type(obj, max_typed_dict_size):
     """Return the static type that would be used in a type hint"""
-    if isinstance(obj, type):
-        return Type[obj]
-    elif isinstance(obj, _BUILTIN_CALLABLE_TYPES):
-        return Callable
-    elif isinstance(obj, types.GeneratorType):
-        return Iterator[Any]
     typ = type(obj)
     if typ is list:
         elem_type = shrink_types(
